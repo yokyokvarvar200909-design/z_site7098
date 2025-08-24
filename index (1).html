@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Zeynep</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff4e50, #fc913a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3.5em;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 5px #000;
+    }
+    p {
+      font-size: 1.5em;
+      margin: 20px 0;
+      min-height: 2em;
+    }
+    .hidden { display: none; }
+    button {
+      background: white;
+      color: #ff4e50;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1.2em;
+      cursor: pointer;
+      border-radius: 12px;
+      margin: 8px;
+      transition: all 0.3s;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #444;
+      color: white;
+      transform: scale(1.05);
+    }
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1em;
+      margin: 5px;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: white;
+      animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Şifre ekranı -->
+  <div id="passwordScreen">
+    <h1>Zeynep’in doğum günü 🎂</h1>
+    <input type="password" id="password" placeholder="Şifreyi yaz">
+    <button onclick="checkPassword()">Giriş yap</button>
+    <p id="error" style="color:yellow;"></p>
+  </div>
+
+  <!-- Asıl içerik -->
+  <div id="mainContent" class="hidden">
+    <h1>İyi ki doğdun Zeynep 🎉</h1>
+    <p id="message">Sürpriz butonlara bas 🎁</p>
+
+    <!-- Başlangıç butonu -->
+    <div id="mainBtn">
+      <button onclick="start()">Kutlamayı Başlat 🎊</button>
+    </div>
+
+    <!-- Seçenek butonları -->
+    <div id="choiceBtns" class="hidden">
+      <button onclick="wish()">Mutlu Yıllar 🎂</button>
+      <button onclick="surprise()">Sürpriz Mesaj 💌</button>
+      <button onclick="party()">Parti Başlasın 🥳</button>
+    </div>
+
+    <!-- Ana sayfaya dönüş -->
+    <div>
+      <button onclick="goHome()">Başa dön</button>
+    </div>
+  </div>
+
+  <script>
+    const correctPassword = "dogumgunu";
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      if (input === correctPassword) {
+        document.getElementById("passwordScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+        createConfetti();
+      } else {
+        document.getElementById("error").textContent = "Yanlış şifre!";
+      }
+    }
+
+    function start() {
+      document.getElementById("message").textContent = "🎉 Kutlama başladı! 🎉";
+      document.getElementById("mainBtn").classList.add("hidden");
+      document.getElementById("choiceBtns").classList.remove("hidden");
+      createConfetti();
+    }
+
+    function wish() {
+      document.getElementById("message").textContent = "🎂 Nice mutlu yaşlara Zeynep!";
+      createConfetti();
+    }
+
+    function surprise() {
+      document.getElementById("message").textContent = "💌 Sen çok özelsin, iyi ki varsın!";
+      createConfetti();
+    }
+
+    function party() {
+      document.getElementById("message").textContent = "🥳 Parti zamanı! Dans et Zeynep! 🕺💃";
+      createConfetti();
+    }
+
+    function goHome() {
+      location.reload();
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = getRandomColor();
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => { confetti.remove(); }, 4000);
+      }
+    }
+
+    function getRandomColor() {
+      const colors = ["#ff4e50","#fc913a","#f9d423","#ede574","#e1f5c4","#ffffff"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
